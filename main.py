@@ -1,8 +1,8 @@
 import os,bisect as b
-f,=os.listdir("/input")
-a=map(int,open("/input/"+f).read().split())
-w=open('/output/'+f[:-2]+'out','w').write
-for _ in[0]*next(a):
+f,=os.listdir('/input')
+a=[*open('/input/'+f)]
+w=open('/output/'+f[:-2]+'out','w')
+for s in a[2::2]:
  d=[]
- for x in map(next,[a]*next(a)):i=b.bisect_left(d,x);d[i:i+1]=x,
- w('%d\n'%len(d))
+ for x in map(int,s.split()):i=b.bisect(d,x-1);d[i:i+1]=x,
+ print(len(d),file=w)
